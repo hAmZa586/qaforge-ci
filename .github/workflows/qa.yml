@@ -55,9 +55,14 @@ jobs:
           if not os.path.exists("reports/newman.json"):
               print("No newman.json produced (newman crashed or API unreachable)"); sys.exit(0)
           d = json.load(open("reports/newman.json"))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as s:
+              s.write("### Failed API assertions\n")
           for f in d["run"]["failures"]:
               src = (f.get("source") or {}).get("name", "?")
-              print("FAIL:", src, "|", f["error"].get("test", ""), "|", f["error"]["message"])
+              line = f"FAIL: {src} | {f['error'].get('test', '')} | {f['error']['message']}"
+              print(line)
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as s:
+                  s.write(f"- {line}\n")
           PY
 
       - name: Upload API Reports
@@ -397,7 +402,7 @@ jobs:
 
     steps:
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Prepare report directory
         run: mkdir -p site
