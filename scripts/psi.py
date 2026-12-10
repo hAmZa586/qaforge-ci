@@ -37,7 +37,21 @@ api = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?" + urllib.par
 if os.environ.get("PSI_FILE"):                       # offline test
     d = json.load(open(os.environ["PSI_FILE"]))
 else:
-    d = json.load(urllib.request.urlopen(urllib.request.Request(api), timeout=120))
+    import time, urllib.error
+    d = None
+    for wait in (0, 20, 45):
+        time.sleep(wait)
+        try:
+            d = json.load(urllib.request.urlopen(urllib.request.Request(api), timeout=120)); break
+        except urllib.error.HTTPError as e:
+            err = f"HTTP {e.code}: {e.read().decode()[:300]}"
+            if e.code not in (429, 500, 502, 503): break
+        except Exception as e:
+            err = str(e)
+    if d is None:
+        msg = f"PageSpeed API unavailable ({err}). Add a free PSI_API_KEY secret to avoid quota limits."
+        print(f"::warning::{msg}"); os.makedirs("reports", exist_ok=True)
+        open("reports/pagespeed.md", "w").write(msg); sys.exit(0)   # infra problem, not a perf failure
 lh = d["lighthouseResult"]; a = lh["audits"]
 sc = {k: round(v["score"] * 100) for k, v in lh["categories"].items() if v["score"] is not None}
 vit = {"First Contentful Paint": "first-contentful-paint", "Largest Contentful Paint": "largest-contentful-paint",
