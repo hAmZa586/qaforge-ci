@@ -1,4 +1,3 @@
-
 name: QAForge pipeline
 
 on:
@@ -44,9 +43,22 @@ jobs:
           mkdir -p reports
 
           newman run postman/restful-booker.postman_collection.json \
+            --timeout-request 30000 \
+            --delay-request 300 \
             --reporters cli,htmlextra,json \
             --reporter-htmlextra-export reports/newman.html \
             --reporter-json-export reports/newman.json
+
+      - name: Show failed assertions
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import json
+          d = json.load(open("reports/newman.json"))
+          for f in d["run"]["failures"]:
+              src = (f.get("source") or {}).get("name", "?")
+              print("FAIL:", src, "|", f["error"].get("test", ""), "|", f["error"]["message"])
+          PY
 
       - name: Upload API Reports
         if: always()
@@ -308,7 +320,7 @@ jobs:
           path: |
             mobile.xml
             appium.log
-            "*.png"
+            *.png
           if-no-files-found: ignore
           retention-days: 14
 
