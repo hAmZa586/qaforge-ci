@@ -43,7 +43,9 @@ jobs:
         run: npm install --global newman newman-reporter-htmlextra
 
       - name: Run Newman API Tests (1 retry)
-        run: bash scripts/run_api.sh
+        run: |
+          sed -i 's/\r$//' scripts/*.sh
+          bash scripts/run_api.sh
 
       - name: Show failed assertions
         if: failure()
@@ -308,7 +310,7 @@ jobs:
           api-level: 33
           target: google_apis
           arch: x86_64
-          script: bash scripts/run_mobile.sh
+          script: sed -i 's/\r$//' scripts/*.sh && bash scripts/run_mobile.sh
 
       - name: Upload Mobile Reports
         if: always()
@@ -394,11 +396,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
       - name: Prepare report directory
         run: mkdir -p site
 
       - name: Download QA Artifacts
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         with:
           path: site
 
@@ -444,7 +449,7 @@ jobs:
           PY
 
       - name: Upload GitHub Pages Artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v4
         with:
           path: site
 
