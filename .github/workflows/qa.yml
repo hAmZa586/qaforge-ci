@@ -82,7 +82,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: zaproxy/action-baseline@v0.12.0
-        with: { target: "https://www.saucedemo.com", fail_action: false }
+        with:
+          target: "https://www.saucedemo.com"
+          fail_action: false
+          allow_issue_writing: false
+          cmd_options: "-a"
 
   lighthouse:                # performance, a11y, SEO budget
     runs-on: ubuntu-latest
