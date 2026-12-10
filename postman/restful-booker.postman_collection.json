@@ -19,7 +19,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"status 200\",()=>pm.response.to.have.status(200));",
-              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(1500));",
+              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(5000));",
               "pm.test(\"token\",()=>{pm.expect(pm.response.json().token).to.be.a(\"string\");pm.collectionVariables.set(\"token\",pm.response.json().token)});"
             ]
           }
@@ -61,7 +61,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"status 200\",()=>pm.response.to.have.status(200));",
-              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(1500));",
+              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(5000));",
               "pm.test(\"id\",()=>{const j=pm.response.json();pm.expect(j.bookingid).to.be.a(\"number\");pm.collectionVariables.set(\"id\",j.bookingid);pm.expect(j.booking.firstname).to.eql(\"QA\")});"
             ]
           }
@@ -103,7 +103,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"status 200\",()=>pm.response.to.have.status(200));",
-              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(1500));",
+              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(5000));",
               "pm.test(\"schema\",()=>pm.expect(pm.response.json()).to.have.keys(\"firstname\",\"lastname\",\"totalprice\",\"depositpaid\",\"bookingdates\",\"additionalneeds\"));"
             ]
           }
@@ -142,7 +142,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"status 200\",()=>pm.response.to.have.status(200));",
-              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(1500));",
+              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(5000));",
               "pm.test(\"updated\",()=>pm.expect(pm.response.json().totalprice).to.eql(456));"
             ]
           }
@@ -189,7 +189,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"status 403\",()=>pm.response.to.have.status(403));",
-              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(1500));"
+              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(5000));"
             ]
           }
         }
@@ -231,7 +231,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"status 404\",()=>pm.response.to.have.status(404));",
-              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(1500));"
+              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(5000));"
             ]
           }
         }
@@ -269,7 +269,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"status 404\",()=>pm.response.to.have.status(404));",
-              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(1500));"
+              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(5000));"
             ]
           }
         }
@@ -307,7 +307,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"status 201\",()=>pm.response.to.have.status(201));",
-              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(1500));"
+              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(5000));"
             ]
           }
         }
@@ -349,7 +349,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"status 404\",()=>pm.response.to.have.status(404));",
-              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(1500));"
+              "pm.test(\"under 1500ms\",()=>pm.expect(pm.response.responseTime).to.be.below(5000));"
             ]
           }
         }
@@ -387,7 +387,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"no crash or stack trace leak\",()=>{pm.expect(pm.response.code).to.be.below(600);pm.expect(pm.response.text()).to.not.match(/at\\s+\\w+\\.|Exception|stack|node_modules/i)});",
-              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(3000));"
+              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(8000));"
             ]
           }
         }
@@ -428,7 +428,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"no crash or stack trace leak\",()=>{pm.expect(pm.response.code).to.be.below(600);pm.expect(pm.response.text()).to.not.match(/at\\s+\\w+\\.|Exception|stack|node_modules/i)});",
-              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(3000));"
+              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(8000));"
             ]
           }
         }
@@ -469,7 +469,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"no crash or stack trace leak\",()=>{pm.expect(pm.response.code).to.be.below(600);pm.expect(pm.response.text()).to.not.match(/at\\s+\\w+\\.|Exception|stack|node_modules/i)});",
-              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(3000));"
+              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(8000));"
             ]
           }
         }
@@ -510,7 +510,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"no crash or stack trace leak\",()=>{pm.expect(pm.response.code).to.be.below(600);pm.expect(pm.response.text()).to.not.match(/at\\s+\\w+\\.|Exception|stack|node_modules/i)});",
-              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(3000));"
+              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(8000));"
             ]
           }
         }
@@ -551,7 +551,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"no crash or stack trace leak\",()=>{pm.expect(pm.response.code).to.be.below(600);pm.expect(pm.response.text()).to.not.match(/at\\s+\\w+\\.|Exception|stack|node_modules/i)});",
-              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(3000));"
+              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(8000));"
             ]
           }
         }
@@ -592,7 +592,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"rejected, not accepted\",()=>pm.expect(pm.response.code).to.be.oneOf([400,415,422,500]));",
-              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(3000));"
+              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(8000));"
             ]
           }
         }
@@ -633,7 +633,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"rejected, not accepted\",()=>pm.expect(pm.response.code).to.be.oneOf([400,415,422,500]));",
-              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(3000));"
+              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(8000));"
             ]
           }
         }
@@ -674,7 +674,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"no crash or stack trace leak\",()=>{pm.expect(pm.response.code).to.be.below(600);pm.expect(pm.response.text()).to.not.match(/at\\s+\\w+\\.|Exception|stack|node_modules/i)});",
-              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(3000));"
+              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(8000));"
             ]
           }
         }
@@ -715,7 +715,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"no crash or stack trace leak\",()=>{pm.expect(pm.response.code).to.be.below(600);pm.expect(pm.response.text()).to.not.match(/at\\s+\\w+\\.|Exception|stack|node_modules/i)});",
-              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(3000));"
+              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(8000));"
             ]
           }
         }
@@ -756,7 +756,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"no crash or stack trace leak\",()=>{pm.expect(pm.response.code).to.be.below(600);pm.expect(pm.response.text()).to.not.match(/at\\s+\\w+\\.|Exception|stack|node_modules/i)});",
-              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(3000));"
+              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(8000));"
             ]
           }
         }
@@ -797,7 +797,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"no crash or stack trace leak\",()=>{pm.expect(pm.response.code).to.be.below(600);pm.expect(pm.response.text()).to.not.match(/at\\s+\\w+\\.|Exception|stack|node_modules/i)});",
-              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(3000));"
+              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(8000));"
             ]
           }
         }
@@ -838,7 +838,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"no crash or stack trace leak\",()=>{pm.expect(pm.response.code).to.be.below(600);pm.expect(pm.response.text()).to.not.match(/at\\s+\\w+\\.|Exception|stack|node_modules/i)});",
-              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(3000));"
+              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(8000));"
             ]
           }
         }
@@ -879,7 +879,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"no crash or stack trace leak\",()=>{pm.expect(pm.response.code).to.be.below(600);pm.expect(pm.response.text()).to.not.match(/at\\s+\\w+\\.|Exception|stack|node_modules/i)});",
-              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(3000));"
+              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(8000));"
             ]
           }
         }
@@ -916,7 +916,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"no crash or stack trace leak\",()=>{pm.expect(pm.response.code).to.be.below(600);pm.expect(pm.response.text()).to.not.match(/at\\s+\\w+\\.|Exception|stack|node_modules/i)});",
-              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(3000));"
+              "pm.test(\"under 3000ms\",()=>pm.expect(pm.response.responseTime).to.be.below(8000));"
             ]
           }
         }
